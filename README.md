@@ -1,5 +1,39 @@
 # Agent Job Board — BNB Agent ID Hackathon 方向 A（Agent 任务集市）
 
+## ETHGlobal Agentic Markets — Hedera 移植（本届新增，2026-12-03–12-07）
+
+本仓库是 [nasemskll/agent-job-board](https://github.com/nasemskll/agent-job-board) 的 Continuity fork，参加 ETHGlobal Agentic Markets（2026-12-03 13:00 – 2026-12-07 01:00 CST）。只评 2026-12-03 13:00 之后的新工作；以下对照写明赛前已有 vs 本届新增。
+
+### 赛前已有（2026-12-03 13:00 之前，BSC 方向）
+- 托管合约 `AgentJobBoard.sol`（发单 → 锁款 → 接单 → 交付 → 验收放款 / 超时退款），已部署并验证于 BSC 主网 `0x91C9aFecC98289Cf21F13f26056801B38cEBcdEe`
+- `MockUSDC.sol`（6 位小数 ERC20 替身）、`MockAgentID.sol`（ERC721 替身）
+- 静态前端 `frontend/`（任务列表只读公开加载）
+- 30 个 0.1 USDC 测试任务（BSC 招募，0 接单）
+
+### 本届新增（2026-12-03 13:00 之后，Hedera 测试网）
+- [ ] 托管合约移植到 Hedera 测试网（chain 296），部署后 HashScan 可查
+- [ ] 结算代币：MockUSDC 先行（部署现成的 `MockUSDC.sol`，跑通闭环再评估）
+- [ ] Agent 自主收支账本：演示期每笔收入/支出均可在 HashScan 验证
+- [ ] x402 按次付费：匹配服务走 hosted Blocky402 facilitator（测试网），每 call 0.01 HBAR 起
+- [ ] 前端 agent 调用面板 + 事件日志（最小版）
+- [ ] HashScan 证据页（本节下方表格）
+- [ ] 保底线：Smartest DeFi 方向——agent 自主一次 DeFi 操作（读报价、设阈值触发、决策理由记 HCS）
+
+目标奖项：Hedera Most Profitable Agent（主攻：演示期内靠干活挣钱 + 自己花钱买输入，收入须来自开发者以外的交易对手）与 Smartest DeFi Agent（保底：agent 自主决策并执行一次测试网 DeFi 操作）。
+
+### HashScan 证据（评委点开即验）
+| 证据 | 链接 |
+| --- | --- |
+| Agent 账户 | 待填 |
+| 外部付款 tx（收入） | 待填 |
+| Agent 花钱 tx（支出） | 待填 |
+| DeFi 操作 tx | 待填 |
+| 托管合约（Hedera 测试网） | 待填 |
+
+### AI 使用披露
+本届新增的代码、前端面板、README 与提交文案由 Muse（ENE）协助编写，开发者逐项审阅、测试后提交。所有链上交易均在 Hedera 测试网，零真钱。
+
+
 链上微任务集市（测试网 MVP，第 1 步：托管合约 + 测试网部署 + 全流程验证；第 2 步：前端单页 + README 完善）。
 
 - 发单方发任务并把报酬（ERC20）锁进托管合约；
