@@ -12,18 +12,19 @@ Constraint brief (refactoring-ui Workflow B — decide before markup):
 - Three text colors only: ink / muted / brand. Spacing scale 4/8/16/24/32/48/64.
   Radii concentric (card 16, inner 8). Elevation = layered transparent shadow, no grey border.
 - Measure 45–75 chars; mobile-first 375px; max-width 720px.
+- Background (2026-12-03, user: plain white felt too empty): page gradient brand-100 → neutral-100, white cards float on it; footer/note/fact-labels use neutral-600 (verified 5.71:1 on neutral-100, 5.95:1 on brand-100; plain muted fails 4.41:1 on neutral-100).
 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HashScan summary — free demo (Hedera testnet)</title>
 <style>
 :root{
   --brand-100:#ebffff; --brand-600:#0d7662; --brand-700:#0a7058;
-  --ink:#282d43; --muted:#64748b; --line:#c9dbe2; --tint:#eef8fb; --bg:#ffffff;
+  --ink:#282d43; --muted:#64748b; --ink-soft:#556279; --line:#c9dbe2; --tint:#eef8fb; --bg:#ffffff;
   --radius-card:16px; --radius-inner:8px;
   --shadow-card:0 1px 2px rgba(40,45,67,.06),0 8px 24px rgba(40,45,67,.08);
 }
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:720px;margin:0 auto;padding:48px 24px 64px;line-height:1.6;color:var(--ink);background:var(--bg)}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:720px;margin:0 auto;padding:48px 24px 64px;line-height:1.6;color:var(--ink);background:linear-gradient(180deg,var(--brand-100),var(--tint))}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-600);margin:0 0 8px}
 .proof{font-size:13px;color:var(--muted);margin:0 0 8px}
 h1{font-size:32px;line-height:1.2;font-weight:700;margin:0 0 8px;letter-spacing:-.01em}
@@ -35,7 +36,7 @@ h1{font-size:32px;line-height:1.2;font-weight:700;margin:0 0 8px;letter-spacing:
 .hero-sub{font-size:15px;color:var(--muted);margin:16px 0 0}
 .hero-sub code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:var(--ink);background:var(--tint);padding:2px 6px;border-radius:4px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0 0 24px}
-.fact-label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.fact-label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 4px}
 .fact-value{font-size:15px;margin:0;overflow-wrap:anywhere}
 .fact-value code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
@@ -63,8 +64,8 @@ pre code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .code-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
 .code-head span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-700)}
 .code-head .copy{border-color:var(--brand-600)}
-.note{font-size:13px;color:var(--muted);margin:0 0 32px;max-width:65ch}
-footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.note{font-size:13px;color:var(--ink-soft);margin:0 0 32px;max-width:65ch}
+footer{font-size:14px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:16px}
 a{color:var(--brand-600)}
 @media (max-width:560px){.facts{grid-template-columns:1fr}body{padding:32px 16px 48px}.hero,.panel{padding:24px}}
 </style>
