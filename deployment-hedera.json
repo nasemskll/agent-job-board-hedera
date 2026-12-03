@@ -1,0 +1,27 @@
+{
+  "network": "Hedera Testnet",
+  "chainId": 296,
+  "rpc": "https://testnet.hashio.io/api",
+  "explorer": "https://hashscan.io/testnet",
+  "deployer": "0x92BE1901f229eE8a84e5B47D0F8b3f2dA0d32A7a",
+  "deployerAccountId": "0.0.11709853",
+  "poster": "0x47fBdFE505F952016b415B4955ECDf8BaB8cF51c",
+  "worker": "0xE0d5d544c9DB2f6C74972A2Ec49A2645E521a154",
+  "contracts": {
+    "MockUSDC": "0x1631BdEc1E3eaD6f85e28d84F8ca5f7DbBc54895",
+    "MockAgentID": "0xf26745286e1586dA581746e8E8ee6ddC975637a5",
+    "AgentJobBoard": "0xE1Ca26C98F80e25A767f417f3Ad91B92d431b68d"
+  },
+  "txs": {
+    "MockUSDC": "0x97d8aac554caf013075800a38020a81c1ca0ead3c6eb65d897b9d45c79f3d5a2",
+    "MockAgentID": "0x6ef3a0694741d310aa50e171047cb6fc17780873dd312a97ee225b18c71204eb",
+    "AgentJobBoard": "0xe8618b653bfe117f1f6551baa821341abe99e79f320483c3a3601c54767aa4c6",
+    "fundPoster10kMUSDC": "0x8506585a5a4eb6e6d63de8619f8b02c870bd03171578aa7be84777b8fca0e9e0",
+    "mintAgentID1": "0x7e9b314e852efa300cb949ae21bb16357e0c1a1fb8fe9afceacd855870155235",
+    "fundPosterGasRelayAttempt1": "0xed4b3084684de314dd8b4d88a6fe4f0b9a204e52890440602accda1894f727b9",
+    "fundPosterGasRelayAttempt2": "0x83a56945bac3b532b9819088ea1b9523c7cb9a5f05a8e5cb3bd153fc8f75e552"
+  },
+  "fundingStatus": "PENDING: poster/worker have 0 HBAR. Two relay transfers failed (Hedera INSUFFICIENT_GAS, ~1.5 HBAR burned); HAPI gRPC from this VM is blocked (proxy hang / RST_STREAM). Fix: claim 10 HBAR each for poster/worker from https://portal.hedera.com/faucet (phone browser, proven to work for the deployer).",
+  "notes": "MockUSDC/MockAgentID are testnet-only stand-ins. Deployer/poster/worker are fresh testnet-only wallets; keys live outside the repo (work/*.json, 600).",
+  "deployedAt": "2026-12-03T14:00:00Z"
+}
