@@ -13,9 +13,13 @@ Constraint brief (refactoring-ui Workflow B — decide before markup):
   Radii concentric (card 16, inner 8). Elevation = layered transparent shadow, no grey border.
 - Measure 45–75 chars; mobile-first 375px; max-width 720px.
 - Background (2026-12-03, user: plain white felt too empty): page gradient brand-100 → neutral-100, white cards float on it; footer/note/fact-labels use neutral-600 (verified 5.71:1 on neutral-100, 5.95:1 on brand-100; plain muted fails 4.41:1 on neutral-100).
+- Font (2026-12-03, user: prettier font): Inter via Google Fonts (OFL) for body + headings, system-ui fallback; code stays ui-monospace. Inter renders the same on every device — no longer at the mercy of the visitor's system font.
 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HashScan summary — free demo (Hedera testnet)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --brand-100:#ebffff; --brand-600:#0d7662; --brand-700:#0a7058;
@@ -24,7 +28,7 @@ Constraint brief (refactoring-ui Workflow B — decide before markup):
   --shadow-card:0 1px 2px rgba(40,45,67,.06),0 8px 24px rgba(40,45,67,.08);
 }
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:720px;margin:0 auto;padding:48px 24px 64px;line-height:1.6;color:var(--ink);background:linear-gradient(180deg,var(--brand-100),var(--tint))}
+body{font-family:'Inter',system-ui,-apple-system,"Segoe UI",sans-serif;max-width:720px;margin:0 auto;padding:48px 24px 64px;line-height:1.6;color:var(--ink);background:linear-gradient(180deg,var(--brand-100),var(--tint))}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-600);margin:0 0 8px}
 .proof{font-size:13px;color:var(--muted);margin:0 0 8px}
 h1{font-size:32px;line-height:1.2;font-weight:700;margin:0 0 8px;letter-spacing:-.01em}
