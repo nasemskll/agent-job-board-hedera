@@ -24,6 +24,17 @@ function loadEneWallet() {
   return [w.privateKey].filter(Boolean);
 }
 
+// Hedera testnet deployer (D1, ETHGlobal). Fresh testnet-only wallet;
+// key lives ONLY in work/deployer-hedera.json (chmod 600, OUTSIDE the repo).
+// Never paste a private key into code, README or reports.
+// Never use the user's MetaMask key here (prize-payout address).
+function loadHederaDeployer() {
+  const p = path.join(__dirname, "..", "deployer-hedera.json");
+  if (!fs.existsSync(p)) return [];
+  const w = JSON.parse(fs.readFileSync(p, "utf8"));
+  return [w.privateKey].filter(Boolean);
+}
+
 /** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
   solidity: {
@@ -41,6 +52,13 @@ module.exports = {
   },
   networks: {
     hardhat: { chainId: 31337 },
+    hederatestnet: {
+      // Hedera Testnet, chainId 296. TESTNET ONLY — never mainnet.
+      // Deploys spend testnet HBAR (free from the faucet).
+      url: "https://testnet.hashio.io/api",
+      chainId: 296,
+      accounts: loadHederaDeployer(),
+    },
     bsctestnet: {
       // BSC Testnet (Chapel), chainId 97. TESTNET ONLY — never mainnet.
       url: "https://data-seed-prebsc-1-s1.binance.org:8545/",
