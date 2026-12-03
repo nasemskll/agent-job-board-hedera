@@ -1,0 +1,19 @@
+{
+  "name": "agent-job-board-x402",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "x402 pay-per-call HashScan summary service on Hedera testnet (ETHGlobal Agentic Markets D1)",
+  "scripts": {
+    "start": "node server.js",
+    "test-pay": "node client-test.js"
+  },
+  "dependencies": {
+    "@x402/core": "^2.33.0",
+    "@x402/express": "^2.33.0",
+    "@x402/fetch": "^2.33.0",
+    "@x402/hedera": "^2.33.0",
+    "ethers": "^6.17.0",
+    "express": "^4.21.2"
+  }
+}

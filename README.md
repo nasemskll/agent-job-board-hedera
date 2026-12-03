@@ -14,7 +14,7 @@
 - [x] 托管合约移植到 Hedera 测试网（chain 296），部署后 HashScan 可查——**已完成 2026-12-03 14:00**：MockUSDC、MockAgentID、AgentJobBoard 均已部署并 Sourcify 验证（exact_match），见下方证据表
 - [x] 结算代币：MockUSDC 先行（部署现成的 `MockUSDC.sol`，跑通闭环再评估）——**已完成**：`0x1631BdEc1E3eaD6f85e28d84F8ca5f7DbBc54895`
 - [ ] Agent 自主收支账本：演示期每笔收入/支出均可在 HashScan 验证
-- [ ] x402 按次付费：匹配服务走 hosted Blocky402 facilitator（测试网），每 call 0.01 HBAR 起
+- [x] x402 按次付费：匹配服务走 hosted Blocky402 facilitator（测试网），每 call 0.01 HBAR——**已完成 2026-12-03 14:30**：`x402-service/`（Express + `@x402/express`，`GET /summary` 返回 HashScan 摘要）；公网端点（Pinggy 免费隧道，60 分钟有效、重启换地址，当前见 `x402-service/README.md`）；实测 2 次付款均成功结算（worker `0.0.11709993` → 部署者 `0.0.11709853` 各 0.01 HBAR，见下方证据表）
 - [ ] 前端 agent 调用面板 + 事件日志（最小版）
 - [ ] HashScan 证据页（本节下方表格）
 - [ ] 保底线：Smartest DeFi 方向——agent 自主一次 DeFi 操作（读报价、设阈值触发、决策理由记 HCS）
@@ -28,13 +28,14 @@
 | 托管合约 AgentJobBoard | [0xE1Ca26C98F80e25A767f417f3Ad91B92d431b68d](https://hashscan.io/testnet/contract/0xE1Ca26C98F80e25A767f417f3Ad91B92d431b68d)（部署 tx [0xe8618b65…](https://hashscan.io/testnet/transaction/0xe8618b653bfe117f1f6551baa821341abe99e79f320483c3a3601c54767aa4c6)） |
 | MockUSDC（结算代币） | [0x1631BdEc1E3eaD6f85e28d84F8ca5f7DbBc54895](https://hashscan.io/testnet/contract/0x1631BdEc1E3eaD6f85e28d84F8ca5f7DbBc54895)（部署 tx [0x97d8aac5…](https://hashscan.io/testnet/transaction/0x97d8aac554caf013075800a38020a81c1ca0ead3c6eb65d897b9d45c79f3d5a2)） |
 | MockAgentID | [0xf26745286e1586dA581746e8E8ee6ddC975637a5](https://hashscan.io/testnet/contract/0xf26745286e1586dA581746e8E8ee6ddC975637a5)（部署 tx [0x6ef3a069…](https://hashscan.io/testnet/transaction/0x6ef3a0694741d310aa50e171047cb6fc17780873dd312a97ee225b18c71204eb)） |
+| x402 端点实测付款（测试，非外部收入） | [0.0.7162784-1796279314-198580483](https://hashscan.io/testnet/transaction/0.0.7162784-1796279314-198580483)（0.01 HBAR，worker → 部署者；另一次本地测试 [0.0.7162784-1796278579-201153581](https://hashscan.io/testnet/transaction/0.0.7162784-1796278579-201153581)） |
 | 外部付款 tx（收入） | 待填（D2） |
 | Agent 花钱 tx（支出） | 待填（D2） |
 | DeFi 操作 tx | 待填（D2） |
 
 三合约均已在 Sourcify 验证（exact_match，creation + runtime），HashScan 合约页可公开查看源码。部署详情见 `deployment-hedera.json`。
 
-⚠️ 待办：poster（`0x47fBdFE505F952016b415B4955ECDf8BaB8cF51c`）与 worker（`0xE0d5d544c9DB2f6C74972A2Ec49A2645E521a154`）目前 0 HBAR——经 hashio 中继向全新 EVM 地址转 HBAR 会建空账户失败（Hedera `INSUFFICIENT_GAS`，两次尝试共烧掉约 1.5 HBAR），本机 HAPI gRPC 也被出口代理拦住。解决办法：手机浏览器打开水龙头，给这两个地址各领 10 HBAR（免登录档，部署账户就是这么领到的）。
+✅ 已解决（2026-12-03 14:08）：用户在手机水龙头给 poster 与 worker 各领了 10 HBAR（Mirror Node 已核实到账）。注意：经 hashio 中继向全新 EVM 地址转 HBAR 会建空账户失败（Hedera `INSUFFICIENT_GAS`，两次尝试共烧掉约 1.5 HBAR），本机 HAPI gRPC 也被出口代理拦住——以后新地址一律走水龙头领款。
 
 ### AI 使用披露
 本届新增的代码、前端面板、README 与提交文案由 Muse（ENE）协助编写，开发者逐项审阅、测试后提交。所有链上交易均在 Hedera 测试网，零真钱。
