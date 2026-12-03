@@ -13,11 +13,11 @@
 ### 本届新增（2026-12-03 13:00 之后，Hedera 测试网）
 - [x] 托管合约移植到 Hedera 测试网（chain 296），部署后 HashScan 可查——**已完成 2026-12-03 14:00**：MockUSDC、MockAgentID、AgentJobBoard 均已部署并 Sourcify 验证（exact_match），见下方证据表
 - [x] 结算代币：MockUSDC 先行（部署现成的 `MockUSDC.sol`，跑通闭环再评估）——**已完成**：`0x1631BdEc1E3eaD6f85e28d84F8ca5f7DbBc54895`
-- [ ] Agent 自主收支账本：演示期每笔收入/支出均可在 HashScan 验证
-- [x] x402 按次付费：匹配服务走 hosted Blocky402 facilitator（测试网），每 call 0.01 HBAR——**已完成 2026-12-03 14:30**：`x402-service/`（Express + `@x402/express`，`GET /summary` 返回 HashScan 摘要）；公网端点（Pinggy 免费隧道，60 分钟有效、重启换地址，当前见 `x402-service/README.md`）；实测 2 次付款均成功结算（worker `0.0.11709993` → 部署者 `0.0.11709853` 各 0.01 HBAR，见下方证据表）
+- [x] Agent 自主收支账本：演示期每笔收入/支出均可在 HashScan 验证——**已完成 2026-12-03**：[`LEDGER.md`](LEDGER.md) + [`ledger.jsonl`](ledger.jsonl)（部署、x402 自测付款、内部补款、DeFi 换币共 10 笔，外加 2 条 DeFi 决策记录；外部收入目前 0，如实标注）
+- [x] x402 按次付费：匹配服务走 hosted Blocky402 facilitator（测试网），每 call 0.01 HBAR——**已完成 2026-12-03 14:30**：`x402-service/`（Express + `@x402/express`，`GET /summary` 返回 HashScan 摘要）；公网端点（Pinggy 免费隧道，60 分钟有效、重启换地址，当前见 `x402-service/README.md`）；实测 3 次付款均成功结算（worker `0.0.11709993` → 部署者 `0.0.11709853` 各 0.01 HBAR，见下方证据表）
 - [ ] 前端 agent 调用面板 + 事件日志（最小版）
-- [ ] HashScan 证据页（本节下方表格）
-- [ ] 保底线：Smartest DeFi 方向——agent 自主一次 DeFi 操作（读报价、设阈值触发、决策理由记 HCS）
+- [x] HashScan 证据页（本节下方表格 + [`LEDGER.md`](LEDGER.md)）——**已完成 2026-12-03**
+- [x] 保底线：Smartest DeFi 方向——agent 自主一次 DeFi 操作（读报价、设阈值触发、决策理由记 HCS）——**已完成 2026-12-03**：agent 自主决策换 1 HBAR → 56.849425 SAUCE（SaucerSwap V1，tx 见下方证据表）；决策脚本 [`scripts/defi-decision.js`](scripts/defi-decision.js)，决策理由记在账本（HCS 未记：本机 HAPI gRPC 不通，D1 已验证，见 `LEDGER.md`）
 
 目标奖项：Hedera Most Profitable Agent（主攻：演示期内靠干活挣钱 + 自己花钱买输入，收入须来自开发者以外的交易对手）与 Smartest DeFi Agent（保底：agent 自主决策并执行一次测试网 DeFi 操作）。
 
@@ -29,9 +29,9 @@
 | MockUSDC（结算代币） | [0x1631BdEc1E3eaD6f85e28d84F8ca5f7DbBc54895](https://hashscan.io/testnet/contract/0x1631BdEc1E3eaD6f85e28d84F8ca5f7DbBc54895)（部署 tx [0x97d8aac5…](https://hashscan.io/testnet/transaction/0x97d8aac554caf013075800a38020a81c1ca0ead3c6eb65d897b9d45c79f3d5a2)） |
 | MockAgentID | [0xf26745286e1586dA581746e8E8ee6ddC975637a5](https://hashscan.io/testnet/contract/0xf26745286e1586dA581746e8E8ee6ddC975637a5)（部署 tx [0x6ef3a069…](https://hashscan.io/testnet/transaction/0x6ef3a0694741d310aa50e171047cb6fc17780873dd312a97ee225b18c71204eb)） |
 | x402 端点实测付款（测试，非外部收入） | [0.0.7162784-1796279314-198580483](https://hashscan.io/testnet/transaction/0.0.7162784-1796279314-198580483)（0.01 HBAR，worker → 部署者；另一次本地测试 [0.0.7162784-1796278579-201153581](https://hashscan.io/testnet/transaction/0.0.7162784-1796278579-201153581)） |
-| 外部付款 tx（收入） | 待填（D2） |
-| Agent 花钱 tx（支出） | 待填（D2） |
-| DeFi 操作 tx | 待填（D2） |
+| 外部付款 tx（收入） | **待产生**——目前只有 3 笔自测付款（付款方是我们自己的 worker），不算外部收入，见 [`LEDGER.md`](LEDGER.md) |
+| Agent 花钱 tx（支出） | [0x8306fcdd…](https://hashscan.io/testnet/transaction/0x8306fcdd94793a8c507d555fbe1bb11a073d67563d47f185759601f5eedde87d)（1 HBAR + 约 1.48 HBAR gas 买 56.849425 SAUCE 作输入储备金）；真正的输入购买（x402 按次买价格数据）待产生 |
+| DeFi 操作 tx | [0x8306fcdd…](https://hashscan.io/testnet/transaction/0x8306fcdd94793a8c507d555fbe1bb11a073d67563d47f185759601f5eedde87d)（1 HBAR → 56.849425 SAUCE，SaucerSwap V1，Mirror Node 核实 SUCCESS，gas 847,895；决策脚本 [`scripts/defi-decision.js`](scripts/defi-decision.js)） |
 
 三合约均已在 Sourcify 验证（exact_match，creation + runtime），HashScan 合约页可公开查看源码。部署详情见 `deployment-hedera.json`。
 
