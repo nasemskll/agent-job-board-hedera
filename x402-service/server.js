@@ -44,6 +44,59 @@ app.get("/health", (_req, res) => {
   res.json({ ok: true, network: "hedera:testnet", priceTinybars: PRICE_TINYBARS, payTo: PAY_TO });
 });
 
+// Free demo page: a real summary of the agent's own deployer account, no
+// payment. One click shows the value; the paid /summary works the same way
+// for any other address / transaction, 0.01 HBAR per call via x402.
+const DEMO_ADDRESS = "0x92BE1901f229eE8a84e5B47D0F8b3f2dA0d32A7a"; // deployer (0.0.11709853)
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+app.get("/demo", async (req, res) => {
+  let out;
+  try {
+    out = await buildSummary(DEMO_ADDRESS);
+  } catch (e) {
+    console.error("demo error:", e);
+    return res.status(502).send(`<h1>Demo temporarily unavailable</h1><p>Mirror Node lookup failed: ${esc(e.message)}</p>`);
+  }
+  if (!out || !out.found) {
+    return res.status(502).send("<h1>Demo temporarily unavailable</h1><p>Could not load the deployer account summary from Mirror Node.</p>");
+  }
+  const host = req.get("host") || "";
+  // The Pinggy tunnel terminates TLS and forwards plain HTTP to us, so
+  // req.protocol is "http" even though the public URL is https.
+  const proto = host.includes("pinggy") ? "https" : req.protocol;
+  const base = `${proto}://${host}`;
+  res.type("html").send(`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HashScan summary — free demo (Hedera testnet)</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2em auto;padding:0 1em;line-height:1.6;color:#111}code{background:#f2f2f2;padding:.1em .3em;border-radius:4px}pre{background:#f2f2f2;padding:1em;border-radius:8px;overflow-x:auto}a{color:#0b5fff}.muted{color:#666}</style>
+</head><body>
+<h1>HashScan summary — free demo</h1>
+<p>This is a real summary of our agent's own account on Hedera testnet. No payment, no sign-up — you are looking at the live result.</p>
+<ul>
+<li><b>Account:</b> ${esc(out.accountId)} (<code>${esc(out.evmAddress)}</code>)</li>
+<li><b>Balance:</b> ${esc(out.balanceHbar)} HBAR</li>
+<li><b>Summary:</b> ${esc(out.summary)}</li>
+<li><b>Verify it yourself:</b> <a href="${esc(out.hashscanUrl)}">${esc(out.hashscanUrl)}</a></li>
+</ul>
+<h2>Want another address or transaction?</h2>
+<p>Any other address or tx id costs <b>0.01 HBAR per lookup</b>, paid via x402 (testnet only, settled on-chain to ${esc(PAY_TO)}). An x402 client pays automatically — one call:</p>
+<pre><code>import { wrapFetchWithPayment } from "@x402/fetch";
+import { x402Client } from "@x402/core/client";
+import { ExactHederaScheme } from "@x402/hedera/exact/client";
+import { createClientHederaSigner, PrivateKey } from "@x402/hedera";
+
+const signer = createClientHederaSigner("0.0.YOUR_ACCOUNT", PrivateKey.fromStringECDSA("0xYOUR_TEST_KEY"), { network: "hedera:testnet" });
+const client = new x402Client().register("hedera:*", new ExactHederaScheme(signer));
+const res = await wrapFetchWithPayment(fetch, client)("${esc(base)}/summary?address=0x...");
+console.log(await res.json()); // 0.01 HBAR, verify the payment on HashScan</code></pre>
+<p class="muted">Service: Agent Job Board — Hedera testnet. <a href="${esc(base)}/">API info</a> · <a href="https://github.com/nasemskll/agent-job-board-hedera">repo</a></p>
+</body></html>`);
+});
+
 // Paid endpoint. The middleware answers 402, then verify + settle via Blocky402.
 app.use(
   paymentMiddleware(

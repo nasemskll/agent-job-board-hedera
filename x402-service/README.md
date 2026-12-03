@@ -8,13 +8,14 @@ HashScan summary + link. **0.01 HBAR per call, via x402** (exact scheme,
 
 - Public URL (Pinggy free tunnel, **expires 60 min after start, new URL on
   every restart — see `pinggy.log`**):
-  - https://tnvov-2a04-4e41-50-25cc--b30e-25cc.run.pinggy-free.link
-  - https://vedrm-2a04-4e41-50-25cc--b30e-25cc.free.pinggy.net
-  - (started 2026-12-03 ~14:28 CST; re-run `start.sh` after any VM restart)
+  - https://idmtb-2606-54c1-1-6f--4fa-e.run.pinggy-free.link
+  - https://jaews-2606-54c1-1-6f--4fa-e.free.pinggy.net
+  - (restarted 2026-12-03 ~16:03 CST: the 15:36 VM restart killed the service + tunnel and the link was dead ~25 min before anyone noticed; tunnel expires ~17:02 — re-run `start.sh` after any VM restart, and verify the public URL yourself before reporting it live)
 - Price: 0.01 HBAR = 1,000,000 tinybars per call.
 - Payee (receives the payments): deployer account `0.0.11709853`
   (EVM `0x92BE1901f229eE8a84e5B47D0F8b3f2dA0d32A7a`).
 - Endpoints: `GET /` (service info), `GET /health` (free),
+  `GET /demo` (free — a real summary of the deployer account, no payment),
   `GET /summary?address=0x...` or `?address=0.0.x` or `?tx=0x...` (paid).
 
 ## How it works
