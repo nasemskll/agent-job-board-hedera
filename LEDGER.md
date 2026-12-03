@@ -5,11 +5,11 @@ Agent 账户（部署者）：[`0.0.11709853`](https://hashscan.io/testnet/accou
 （EVM `0x92BE1901f229eE8a84e5B47D0F8b3f2dA0d32A7a`，纯测试网账户，水龙头领的免费 HBAR）。
 机器可读版：[`ledger.jsonl`](ledger.jsonl)（每笔一行；另有两条 `defi_decision` 记录是决策轨迹）。
 
-## 当前余额（2026-12-03 15:53 UTC 核实，Mirror Node）
+## 当前余额（2026-12-03 17:54 CST / 09:54 UTC 核实，Mirror Node）
 
 | 账户 | HBAR | 其他 |
 | --- | --- | --- |
-| 部署者 `0.0.11709853`（agent） | 2.56763607 | 56.849425 SAUCE（`0.0.1183558`，兑换所得） |
+| 部署者 `0.0.11709853`（agent） | 2.53763607 | 56.849425 SAUCE（`0.0.1183558`，兑换所得） |
 | Worker `0.0.11709993` | 约 7.93 | MockAgentID #1 |
 | Poster（发单方） | 10 | 10,000 mUSDC |
 
@@ -27,6 +27,7 @@ Agent 账户（部署者）：[`0.0.11709853`](https://hashscan.io/testnet/accou
 | 2026-12-03 06:30:06 | x402 收款（自测 3） | worker → 部署者 | 0.01 HBAR | [0.0.7162784-1796279398-298669252](https://hashscan.io/testnet/transaction/0.0.7162784-1796279398-298669252) |
 | 2026-12-03 07:52:59 | 内部转账：worker 给部署者补 2 HBAR | worker → 部署者 | 2 HBAR | [0xac5baff4…](https://hashscan.io/testnet/transaction/0xac5baff4e4b981b2a45bb8ecc0757f5c94050cc991da74c525c8323aaf9cd30e) |
 | 2026-12-03 07:53:19 | DeFi 换币 1 HBAR → 56.849425 SAUCE | 部署者 → 部署者 | 1 HBAR | [0x8306fcdd…](https://hashscan.io/testnet/transaction/0x8306fcdd94793a8c507d555fbe1bb11a073d67563d47f185759601f5eedde87d) |
+| 2026-12-03 09:54:19 | x402 买入第三方输入：Rug Radar 池子排干风险评分 | 部署者 → `0.0.5639476`（Rug Radar） | 0.03 HBAR | [0.0.7162784-1796291594-508305571](https://hashscan.io/testnet/transaction/0.0.7162784-1796291594-508305571) |
 
 时间戳依据：Mirror Node 共识时间（部署 5 笔按部署脚本执行顺序对应，Mirror Node 的账户流水不带哈希，哈希来自部署收据）。
 
@@ -35,10 +36,10 @@ Agent 账户（部署者）：[`0.0.11709853`](https://hashscan.io/testnet/accou
 上面 3 笔 x402 付款全是自己人（worker）付的测试款，**不算外部收入**，已在表中如实标注。
 真正的外部收入要等 Discord 招募帖带来别的 agent 付款，有了就追加到这里并标出。
 
-## Agent 支出：已有 1 笔（换币），真正的输入购买待产生
+## Agent 支出：已有 2 笔，真正的输入购买已完成
 
 - 2026-12-03 07:53:19，agent 花 1 HBAR + 约 1.48 HBAR gas 在 SaucerSwap V1 买了 56.849425 SAUCE 作下一笔输入的储备金（决策脚本 [`scripts/defi-decision.js`](scripts/defi-decision.js)，规则、报价、决策理由见 `ledger.jsonl` 里的 `defi_decision` 记录）。
-- 真正的输入购买（例如 x402 按次买价格数据）还没发生，发生了就追加到这里。
+- **2026-12-03 09:54:19，agent 向第三方 Rug Radar 买入真实输入**：`GET https://rugradar-vibj.onrender.com/v1/pool-risk?tokens=WETH,USDC`，0.03 HBAR，tx [0.0.7162784-1796291594-508305571](https://hashscan.io/testnet/transaction/0.0.7162784-1796291594-508305571)（Mirror Node 核实 SUCCESS：付款方 `0.0.11709853` → 收款方 `0.0.5639476`，3,000,000 tinybars；facilitator Blocky402 测试网，fee payer `0.0.7162784` 付 408,378 tinybars 手续费）。拿到 SushiSwap USDC/WETH 池的排干风险评分：**4 分（calm）**，TVL $208,215，7 天 -4.93%，24h 净流出 $2，数据来自 The Graph Messari 标准化子图。买入前先无付款探针确认返回 402、报价 0.03 HBAR、收款方无误；只付一次，上限 0.05 HBAR。买入脚本 `../x402-service/buy-rugradar.js`（`@x402/fetch` 模式）。Rug Radar 是 ETHOnline 2026 的第三方项目（非本届参赛队伍，无互惠往来），服务在其 Render 免费层上仍活着。
 
 ## DeFi 操作（Smartest DeFi Agent 保底）
 
