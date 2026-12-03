@@ -130,7 +130,7 @@ import { createClientHederaSigner, PrivateKey } from "@x402/hedera";
 
 const signer = createClientHederaSigner("0.0.YOUR_ACCOUNT", PrivateKey.fromStringECDSA("0xYOUR_TEST_KEY"), { network: "hedera:testnet" });
 const client = new x402Client().register("hedera:*", new ExactHederaScheme(signer));
-const res = await wrapFetchWithPayment(fetch, client)("https://idmtb-2606-54c1-1-6f--4fa-e.run.pinggy-free.link/summary?address=0x...");
+const res = await wrapFetchWithPayment(fetch, client)("https://x402-service-deepluckdust.zocomputer.io/summary?address=0x...");
 console.log(await res.json()); // 0.01 HBAR, verify the payment on HashScan</code></pre>
 </section>
 
