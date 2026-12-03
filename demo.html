@@ -43,6 +43,12 @@ h1{font-size:32px;line-height:1.2;font-weight:700;margin:0 0 8px;letter-spacing:
 .copy:hover{border-color:var(--brand-600)}
 .summary-block{margin:0 0 24px}
 .summary-block p{margin:0;max-width:65ch}
+.steps{background:var(--bg);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:32px;margin:0 0 24px}
+.steps h2{font-size:20px;line-height:1.3;margin:0 0 16px}
+.steps ol{margin:0;padding-left:24px}
+.steps li{margin:0 0 12px;max-width:60ch}
+.steps li:last-child{margin-bottom:0}
+.steps li::marker{font-weight:700;color:var(--brand-600)}
 .btn{display:inline-block;font-size:16px;font-weight:600;color:#fff;background:var(--brand-600);border-radius:var(--radius-inner);padding:12px 20px;text-decoration:none}
 .btn:hover{background:var(--brand-700)}
 .btn:focus-visible,.copy:focus-visible,a:focus-visible{outline:2px solid var(--brand-600);outline-offset:2px}
@@ -70,6 +76,15 @@ a{color:var(--brand-600)}
   <p class="hero-label">Balance</p>
   <p class="hero-value">2.56763607<span>HBAR</span></p>
   <p class="hero-sub">Agent account <code>0.0.11709853</code></p>
+</section>
+
+<section class="steps" aria-label="What to do here">
+  <h2>What to do here</h2>
+  <ol>
+    <li><b>Look at the example above.</b> This is a real summary of our agent&rsquo;s account on Hedera testnet. You don&rsquo;t need to pay or sign up to see it.</li>
+    <li><b>Get free testnet HBAR.</b> To check your own address, you pay 0.01 HBAR per lookup. Testnet HBAR is free play money &mdash; get 10 HBAR from the <a href="https://portal.hedera.com/faucet">Hedera faucet</a>. No real money, no card.</li>
+    <li><b>Run the code below.</b> Copy the example, fill in your testnet account and key, run it. You get your own summary in seconds. The payment happens automatically, and you can verify it on HashScan.</li>
+  </ol>
 </section>
 
 <section class="facts" aria-label="Account facts">
