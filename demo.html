@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HashScan summary — free demo (Hedera testnet)</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2em auto;padding:0 1em;line-height:1.6;color:#111}code{background:#f2f2f2;padding:.1em .3em;border-radius:4px}pre{background:#f2f2f2;padding:1em;border-radius:8px;overflow-x:auto}a{color:#0b5fff}.muted{color:#666}</style>
+</head><body>
+<h1>HashScan summary — free demo</h1>
+<p>This is a real summary of our agent's own account on Hedera testnet. No payment, no sign-up — you are looking at a live snapshot.</p>
+<p class="muted">Sample snapshot generated 2026-12-03 16:11 CST from the Hedera testnet Mirror Node. Balances change over time — verify the live data on HashScan via the links below.</p>
+<ul>
+<li><b>Account:</b> 0.0.11709853 (<code>0x92be1901f229ee8a84e5b47d0f8b3f2da0d32a7a</code>)</li>
+<li><b>Balance:</b> 2.56763607 HBAR</li>
+<li><b>Created:</b> 2026-12-03</li>
+<li><b>Summary:</b> Account 0.0.11709853 (EVM 0x92be1901f229ee8a84e5b47d0f8b3f2da0d32a7a) on Hedera testnet: balance 2.56763607 HBAR, created 2026-12-03. Most recent transaction: 0.0.7314364-1796284395-193913114 (SUCCESS, CRYPTOTRANSFER).</li>
+<li><b>Verify it yourself:</b> <a href="https://hashscan.io/testnet/account/0.0.11709853">https://hashscan.io/testnet/account/0.0.11709853</a></li>
+<li><b>Most recent transaction:</b> <a href="https://hashscan.io/testnet/transaction/0.0.7314364-1796284395-193913114">0.0.7314364-1796284395-193913114</a> (SUCCESS, CRYPTOTRANSFER)</li>
+</ul>
+<h2>Want another address or transaction?</h2>
+<p>Any other address or tx id costs <b>0.01 HBAR per lookup</b>, paid via x402 (testnet only, settled on-chain to 0.0.11709853). An x402 client pays automatically — one call:</p>
+<pre><code>import { wrapFetchWithPayment } from "@x402/fetch";
+import { x402Client } from "@x402/core/client";
+import { ExactHederaScheme } from "@x402/hedera/exact/client";
+import { createClientHederaSigner, PrivateKey } from "@x402/hedera";
+
+const signer = createClientHederaSigner("0.0.YOUR_ACCOUNT", PrivateKey.fromStringECDSA("0xYOUR_TEST_KEY"), { network: "hedera:testnet" });
+const client = new x402Client().register("hedera:*", new ExactHederaScheme(signer));
+const res = await wrapFetchWithPayment(fetch, client)("https://idmtb-2606-54c1-1-6f--4fa-e.run.pinggy-free.link/summary?address=0x...");
+console.log(await res.json()); // 0.01 HBAR, verify the payment on HashScan</code></pre>
+<p class="muted">Service: Agent Job Board — Hedera testnet. <a href="https://github.com/nasemskll/agent-job-board-hedera">repo</a></p>
+</body></html>
